@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ArrowUpRight } from "lucide-react";
+import CTA from "../sections/CTA";
 
 type Category =
   | "Reels & Shorts"
@@ -260,7 +261,7 @@ export default function Portfolio() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="font-editorial text-6xl sm:text-7xl md:text-8xl lg:text-[120px] leading-[0.95] tracking-[-0.055em] max-w-[1200px]"
+            className="font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-[104px] leading-[1.05] tracking-[-0.03em] max-w-[1200px]"
           >
             Selected Work.{" "}
             <span className="font-editorial-italic text-brand-red">
@@ -398,6 +399,15 @@ export default function Portfolio() {
           )}
         </div>
       </section>
+
+      {/* FINAL CTA */}
+      <CTA
+        eyebrow="LIKE WHAT YOU SEE?"
+        title="Ready to create your"
+        italicTitle="next project?"
+        description="Whether it's short-form reels, podcasts, or full-scale YouTube production, let's bring your next story to life."
+        primaryText="Start a Project"
+      />
 
       {/* PROJECT PREVIEW MODAL */}
       <AnimatePresence>

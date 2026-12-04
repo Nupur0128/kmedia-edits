@@ -11,6 +11,7 @@ import {
   Phone,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import CTA from "../sections/CTA";
 
 /* -----------------------------------------
    SERVICE IMAGES
@@ -325,7 +326,7 @@ export default function Services() {
               </span>
             </div>
 
-            <h1 className="font-editorial text-5xl sm:text-6xl md:text-8xl lg:text-[112px] leading-[0.98] tracking-tight text-brand-black max-w-6xl">
+            <h1 className="font-editorial text-5xl sm:text-6xl md:text-8xl lg:text-[102px] leading-[1.06] tracking-tight text-brand-black max-w-6xl">
               We make your
               <br />
               content{" "}
@@ -649,6 +650,16 @@ export default function Services() {
           </motion.div>
         </div>
       </section>
+
+      {/* FINAL CTA */}
+      <CTA
+        eyebrow="EXPLORE OUR WORK"
+        title="See our edits"
+        italicTitle="in action."
+        description="Browse our recent long-form videos, podcasts, reels, and commercial edits across every format."
+        primaryText="View Portfolio"
+        primaryTo="/portfolio"
+      />
     </main>
   );
 }

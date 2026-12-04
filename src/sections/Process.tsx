@@ -97,7 +97,7 @@ export default function Process() {
                 05 / OUR PROCESS
               </p>
 
-              <h2 className="font-editorial text-4xl sm:text-6xl md:text-7xl xl:text-8xl leading-[0.95]">
+              <h2 className="font-editorial text-4xl sm:text-6xl md:text-7xl xl:text-8xl leading-[1.05]">
                 From raw
                 <br />
                 footage to

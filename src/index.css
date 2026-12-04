@@ -1,6 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=DM+Sans:wght@400;500;600;700&display=swap");
-
 @import "tailwindcss";
 
 @theme {
@@ -8,8 +6,9 @@
   --color-brand-black: #171717;
   --color-brand-white: #F8F7F3;
 
-  --font-display: "Bodoni Moda", serif;
-  --font-body: "DM Sans", sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Global styles */
@@ -28,7 +27,10 @@ body {
   scroll-behavior: smooth;
   background: #F8F7F3;
   color: #171717;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 #root {
@@ -83,21 +85,23 @@ video {
   }
 }
 
-/* Editorial typography */
+/* Display & Editorial typography */
 
-.font-editorial {
-  font-family: "Bodoni Moda", serif;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-}
+@layer components {
+  .font-editorial {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
 
-.font-editorial-italic {
-  font-family: "Bodoni Moda", serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  .font-editorial-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+  }
 }
 
 /* Custom K-Media cursor */
@@ -176,4 +180,24 @@ video {
   body * {
     cursor: none !important;
   }
+}
+
+/* Smooth infinite marquee */
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-marquee {
+  animation-play-state: paused;
 }

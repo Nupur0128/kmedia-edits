@@ -1,6 +1,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import CTA from "../sections/CTA";
 import {
   ArrowUpRight,
   Clapperboard,
@@ -115,7 +116,7 @@ export default function About() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="font-editorial text-6xl sm:text-7xl md:text-8xl lg:text-[108px] leading-[0.94] tracking-tight mt-8 max-w-6xl"
+            className="font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-[98px] leading-[1.06] tracking-tight mt-8 max-w-6xl"
           >
             We believe in the power of
             <span className="font-editorial-italic text-brand-red">
@@ -241,7 +242,7 @@ export default function About() {
                 WHAT WE DO
               </p>
 
-              <h2 className="font-editorial text-5xl md:text-6xl lg:text-7xl leading-[0.98] mt-6">
+              <h2 className="font-editorial text-5xl md:text-6xl lg:text-7xl leading-[1.06] mt-6">
                 Creativity meets
                 <br />
                 <span className="font-editorial-italic text-brand-red">
@@ -310,7 +311,7 @@ export default function About() {
               WHAT DRIVES US
             </p>
 
-            <h2 className="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[0.95] mt-7">
+            <h2 className="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[1.06] mt-7">
               Our creativity.
               <br />
               <span className="font-editorial-italic">
@@ -360,7 +361,7 @@ export default function About() {
               HOW WE WORK
             </p>
 
-            <h2 className="font-editorial text-5xl md:text-6xl lg:text-7xl leading-[0.98] mt-6">
+            <h2 className="font-editorial text-5xl md:text-6xl lg:text-7xl leading-[1.06] mt-6">
               From raw footage
               <br />
               to <span className="font-editorial-italic text-brand-red">ready.</span>
@@ -406,35 +407,13 @@ export default function About() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-brand-black text-brand-white px-6 md:px-12 lg:px-16 py-24 md:py-32">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-xs tracking-[0.3em] text-brand-red font-semibold">
-            HAVE A STORY TO TELL?
-          </p>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10 mt-7">
-            <h2 className="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
-              Let's create
-              <br />
-              something
-              <span className="font-editorial-italic text-brand-red">
-                {" "}worth watching.
-              </span>
-            </h2>
-
-            <Link
-              to="/contact"
-              className="group inline-flex items-center justify-center gap-6 bg-brand-red text-white px-8 py-5 text-xs font-semibold tracking-[0.15em] hover:bg-white hover:text-brand-black transition-colors w-fit"
-            >
-              LET'S WORK TOGETHER
-              <ArrowUpRight
-                size={19}
-                className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTA
+        eyebrow="HAVE A STORY TO TELL?"
+        title="Let's create something"
+        italicTitle="worth watching."
+        description="Ready to turn your footage into stories people remember? Let's collaborate on your next video or creative campaign."
+        primaryText="Let's Work Together"
+      />
     </main>
   );
 }

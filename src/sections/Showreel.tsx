@@ -47,16 +47,16 @@ export default function Showreel() {
               01 / OUR CREATIVE WORLD
             </p>
 
-            <h2 className="font-['Plus_Jakarta_Sans'] font-bold text-5xl md:text-7xl lg:text-8xl leading-[1.05] tracking-[-0.055em]">
+            <h2 className="font-editorial text-5xl md:text-7xl lg:text-8xl leading-[1.06] tracking-[-0.025em]">
               Not just edits.
               <br />
-              <span className="font-['Plus_Jakarta_Sans'] font-medium italic text-white/45">
+              <span className="font-editorial-italic text-white/50">
                 An experience.
               </span>
             </h2>
           </div>
 
-          <p className="font-sans max-w-sm text-sm text-white/50 leading-7 tracking-[-0.01em]">
+          <p className="font-sans max-w-sm text-sm text-white/55 leading-7">
             Every cut, every transition, every frame has a purpose.
             Take a look at what we create.
           </p>
@@ -87,7 +87,7 @@ export default function Showreel() {
               K-MEDIA PRODUCTION · 2026
             </p>
 
-            <h3 className="font-['Plus_Jakarta_Sans'] font-bold text-3xl md:text-5xl tracking-[-0.04em]">
+            <h3 className="font-editorial text-3xl md:text-5xl tracking-[-0.025em]">
               Stories in Motion.
             </h3>
           </div>

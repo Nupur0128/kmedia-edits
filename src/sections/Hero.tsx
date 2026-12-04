@@ -60,16 +60,16 @@ export default function Hero() {
             K-MEDIA PRODUCTION · CREATIVE VIDEO STUDIO
           </p>
 
-          <h1 className="font-[Manrope] font-semibold text-5xl sm:text-6xl md:text-7xl lg:text-[88px] leading-[1.08] tracking-[-0.055em] text-brand-black">
+          <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[1.08] tracking-[-0.025em] text-brand-black">
             Every frame has a story.
             <br />
             We make it{" "}
-            <span className="font-[Manrope] font-semibold italic text-brand-red">
+            <span className="font-editorial-italic text-brand-red">
               worth watching.
             </span>
           </h1>
 
-          <p className="font-sans max-w-xl mx-auto text-sm md:text-base font-normal text-black/60 leading-7 mt-5 tracking-[-0.01em]">
+          <p className="font-sans max-w-xl mx-auto text-sm md:text-base font-normal text-black/65 leading-7 mt-5">
             From scroll-stopping reels to cinematic brand films,
             we turn raw footage into content people remember.
           </p>
@@ -77,7 +77,7 @@ export default function Hero() {
           <div className="flex flex-wrap justify-center gap-4 mt-8">
             <Link
               to="/portfolio"
-              className="flex items-center gap-3 bg-brand-red text-white px-7 py-4 rounded-full text-sm font-semibold tracking-[-0.01em] hover:bg-brand-black transition-all"
+              className="flex items-center gap-3 bg-brand-red text-white px-7 py-4 rounded-full text-sm font-semibold hover:bg-brand-black transition-all"
             >
               Explore Our Work
               <ArrowUpRight size={17} />
@@ -85,7 +85,7 @@ export default function Hero() {
 
             <Link
               to="/contact"
-              className="flex items-center gap-3 border border-black/20 px-7 py-4 rounded-full text-sm font-semibold tracking-[-0.01em] hover:bg-brand-black hover:text-white transition-all"
+              className="flex items-center gap-3 border border-black/20 px-7 py-4 rounded-full text-sm font-semibold hover:bg-brand-black hover:text-white transition-all"
             >
               Start a Project
             </Link>

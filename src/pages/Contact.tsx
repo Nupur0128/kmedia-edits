@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
+import CTA from "../sections/CTA";
 import {
   ArrowUpRight,
   ArrowRight,
@@ -114,7 +115,7 @@ ${formData.message}
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
-            className="relative z-10 font-editorial text-6xl sm:text-7xl md:text-8xl lg:text-[110px] leading-[0.95] tracking-tight mt-8 max-w-4xl"
+            className="relative z-10 font-editorial text-5xl sm:text-7xl md:text-8xl lg:text-[100px] leading-[1.05] tracking-tight mt-8 max-w-4xl"
           >
             Have a project?
             <br />
@@ -435,31 +436,14 @@ ${formData.message}
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-brand-red text-white px-6 md:px-12 lg:px-16 py-20 md:py-28">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-10">
-          <div>
-            <p className="text-xs tracking-[0.3em] text-white/65">
-              GOT SOMETHING IN MIND?
-            </p>
-            <h2 className="font-editorial text-5xl md:text-7xl lg:text-8xl mt-6 leading-[0.95]">
-              Good things
-              <br />
-              start with a<span className="font-editorial-italic"> hello.</span>
-            </h2>
-          </div>
-
-          <a
-            href="mailto:production@kodandamedia.com"
-            className="group inline-flex items-center gap-5 border-b border-white pb-3 text-sm font-semibold tracking-wider w-fit hover:text-white/70 transition-colors"
-          >
-            SAY HELLO
-            <ArrowUpRight
-              size={20}
-              className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-            />
-          </a>
-        </div>
-      </section>
+      <CTA
+        eyebrow="GOT SOMETHING IN MIND?"
+        title="Good things start with"
+        italicTitle="a hello."
+        description="Have an idea, a deadline, or raw footage ready to go? Reach out anytime and our team will reply promptly."
+        primaryText="Explore Our Work"
+        primaryTo="/portfolio"
+      />
     </main>
   );
 }

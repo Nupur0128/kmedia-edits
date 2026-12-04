@@ -89,7 +89,7 @@ export default function Services() {
               02 / WHAT WE DO
             </p>
 
-            <h2 className="font-editorial text-4xl sm:text-6xl md:text-8xl leading-[0.92]">
+            <h2 className="font-editorial text-4xl sm:text-6xl md:text-8xl leading-[1.05]">
               Creative work.
               <br />
               <span className="font-editorial-italic text-brand-red">

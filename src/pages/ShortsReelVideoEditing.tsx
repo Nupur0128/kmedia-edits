@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  ArrowRight,
   Check,
   Scissors,
   Captions,
@@ -11,6 +10,8 @@ import {
   Play,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import CTA from "../sections/CTA";
+import ServiceProcess from "../components/ServiceProcess";
 
 const services = [
   { name: "Long-Form Video Editing", path: "/long-form-video-editing" },
@@ -218,7 +219,7 @@ export default function ShortsReelVideoEditing() {
                 </span>
               </div>
 
-              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[88px] leading-[0.98] tracking-tight">
+              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[84px] leading-[1.06] tracking-tight">
                 Short Videos.
                 <br />
                 <span className="font-editorial-italic text-brand-red">
@@ -603,47 +604,13 @@ export default function ShortsReelVideoEditing() {
       </section>
 
       {/* PROCESS */}
-      <section className="px-5 md:px-12 py-16 md:py-24 bg-brand-black text-white">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-14">
-            <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-              HOW IT WORKS
-            </span>
-
-            <h2 className="font-editorial text-4xl md:text-6xl mt-5">
-              From footage
-              <br />
-              to{" "}
-              <span className="font-editorial-italic text-brand-red">
-                the feed.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="border-t-2 border-brand-red pt-7"
-              >
-                <span className="font-editorial text-5xl text-brand-red/70">
-                  {step.number}
-                </span>
-
-                <h3 className="font-bold text-xl mt-7">{step.title}</h3>
-
-                <p className="text-sm leading-7 text-white/55 mt-4">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceProcess
+        eyebrow="HOW IT WORKS"
+        title="From footage to"
+        italicTitle="the feed."
+        steps={process}
+        theme="dark"
+      />
 
       {/* WHY K-MEDIA */}
       <section className="px-5 md:px-12 py-20 md:py-28">
@@ -756,39 +723,13 @@ export default function ShortsReelVideoEditing() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-5 md:px-12 pb-20 md:pb-28 pt-16">
-        <div className="max-w-[1440px] mx-auto bg-brand-black text-white rounded-[32px] md:rounded-[48px] px-7 py-14 md:px-16 md:py-20 text-center">
-          <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-            READY TO CREATE?
-          </span>
-
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-7xl mt-6 leading-tight">
-            Let's make
-            <br />
-            something{" "}
-            <span className="font-editorial-italic text-brand-red">
-              scroll-worthy.
-            </span>
-          </h2>
-
-          <p className="text-white/55 max-w-xl mx-auto mt-6 leading-relaxed">
-            Turn your raw clips and ideas into short-form videos that are ready
-            to share with your audience.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 mt-9 bg-brand-red text-white px-9 py-4 rounded-full font-semibold text-sm hover:bg-white hover:text-brand-black transition-colors"
-          >
-            Start Your Project
-            <ArrowRight size={18} />
-          </Link>
-
-          <p className="text-xs text-white/40 mt-6">
-            Have questions? Email us at info@kodandamedia.com
-          </p>
-        </div>
-      </section>
+      <CTA
+        eyebrow="READY TO CREATE?"
+        title="Let's make something"
+        italicTitle="scroll-worthy."
+        description="Turn your raw clips and ideas into short-form videos that are ready to share with your audience."
+        primaryText="Start Your Project"
+      />
     </main>
   );
 }

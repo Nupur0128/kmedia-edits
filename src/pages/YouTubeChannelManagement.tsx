@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  ArrowRight,
   Check,
   CalendarDays,
   Search,
@@ -9,6 +8,8 @@ import {
   Image,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import CTA from "../sections/CTA";
+import ServiceProcess from "../components/ServiceProcess";
 
 // Replace this URL whenever you want to update the hero image.
 const heroImage =
@@ -219,7 +220,7 @@ export default function YouTubeChannelManagement() {
               </span>
             </div>
 
-            <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[88px] leading-[0.98] tracking-tight">
+            <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[84px] leading-[1.06] tracking-tight">
               YouTube
               <br />
               Channel
@@ -508,48 +509,14 @@ export default function YouTubeChannelManagement() {
       </section>
 
       {/* 07 — PROCESS */}
-      <section className="px-5 md:px-12 py-16 md:py-24 bg-brand-black text-white">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-14">
-            <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-              HOW IT WORKS
-            </span>
-
-            <h2 className="font-editorial text-4xl md:text-6xl mt-5 leading-tight">
-              A clear process
-              <br />
-              for{" "}
-              <span className="font-editorial-italic text-brand-red">
-                your channel.
-              </span>
-            </h2>
-
-            <p className="text-white/55 text-base md:text-lg leading-relaxed mt-5">
-              From understanding your channel to managing its ongoing
-              activities, every step follows a clear and collaborative process.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((step) => (
-              <div
-                key={step.number}
-                className="border-t-2 border-brand-red pt-7"
-              >
-                <span className="font-editorial text-5xl text-brand-red/70">
-                  {step.number}
-                </span>
-
-                <h3 className="font-bold text-xl mt-7">{step.title}</h3>
-
-                <p className="text-sm leading-7 text-white/55 mt-4">
-                  {step.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceProcess
+        eyebrow="HOW IT WORKS"
+        title="A clear process for"
+        italicTitle="your channel."
+        subtitle="From understanding your channel to managing its ongoing activities, every step follows a clear and collaborative process."
+        steps={process}
+        theme="dark"
+      />
 
       {/* 08 — WHY K-MEDIA */}
       <section className="px-5 md:px-12 py-20 md:py-28">
@@ -661,39 +628,13 @@ export default function YouTubeChannelManagement() {
       </section>
 
       {/* 10 — FINAL CTA */}
-      <section className="px-5 md:px-12 pb-20 md:pb-28 pt-16">
-        <div className="max-w-[1440px] mx-auto bg-brand-black text-white rounded-[32px] md:rounded-[48px] px-7 py-14 md:px-16 md:py-20 text-center">
-          <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-            READY TO ORGANIZE YOUR CHANNEL?
-          </span>
-
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-7xl mt-6 leading-tight">
-            Let's build a
-            <br />
-            stronger{" "}
-            <span className="font-editorial-italic text-brand-red">
-              YouTube presence.
-            </span>
-          </h2>
-
-          <p className="text-white/55 max-w-xl mx-auto mt-6 leading-relaxed">
-            Get a structured approach to channel planning, publishing and
-            optimization with K-Media.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 mt-9 bg-brand-red text-white px-9 py-4 rounded-full font-semibold text-sm hover:bg-white hover:text-brand-black transition-colors"
-          >
-            Discuss Your Channel
-            <ArrowRight size={18} />
-          </Link>
-
-          <p className="text-xs text-white/40 mt-6">
-            Have questions? Email us at info@kodandamedia.com
-          </p>
-        </div>
-      </section>
+      <CTA
+        eyebrow="READY TO ORGANIZE YOUR CHANNEL?"
+        title="Let's build a stronger"
+        italicTitle="YouTube presence."
+        description="Get a structured approach to channel planning, publishing and optimization with K-Media."
+        primaryText="Discuss Your Channel"
+      />
     </main>
   );
 }

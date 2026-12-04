@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  ArrowRight,
   Check,
   Play,
   Mic2,
@@ -16,6 +15,8 @@ import {
   Clapperboard,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import CTA from "../sections/CTA";
+import ServiceProcess from "../components/ServiceProcess";
 
 const services = [
   {
@@ -249,7 +250,7 @@ export default function PodcastVideoEditing() {
                 </span>
               </div>
 
-              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[88px] leading-[0.98] tracking-tight text-brand-black">
+              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[84px] leading-[1.06] tracking-tight text-brand-black">
                 Podcast
                 <br />
                 Video{" "}
@@ -685,49 +686,13 @@ export default function PodcastVideoEditing() {
       </section>
 
       {/* PROCESS */}
-      <section className="px-6 md:px-12 py-20 md:py-28 bg-[#FFF0F0]">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-14">
-            <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-              HOW IT WORKS
-            </span>
-
-            <h2 className="font-editorial text-4xl md:text-6xl text-brand-black mt-5">
-              From recording
-              <br />
-              to{" "}
-              <span className="font-editorial-italic text-brand-red">
-                ready to publish.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="border-t-2 border-brand-red pt-7"
-              >
-                <span className="font-editorial text-5xl text-brand-red/50">
-                  {step.number}
-                </span>
-
-                <h3 className="font-bold text-xl text-brand-black mt-7">
-                  {step.title}
-                </h3>
-
-                <p className="text-sm leading-7 text-black/55 mt-4">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceProcess
+        eyebrow="HOW IT WORKS"
+        title="From recording to"
+        italicTitle="ready to publish."
+        steps={process}
+        theme="light"
+      />
 
       {/* BENEFITS */}
       <section className="px-6 md:px-12 py-20 md:py-28">
@@ -882,40 +847,13 @@ export default function PodcastVideoEditing() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-5 md:px-12 pb-20 md:pb-28">
-        <div className="max-w-[1440px] mx-auto bg-[#FFF0F0] rounded-[32px] md:rounded-[48px] border border-brand-red/10 px-7 py-14 md:px-16 md:py-20 text-center">
-          <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-            READY TO TAKE YOUR PODCAST FURTHER?
-          </span>
-
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-7xl text-brand-black mt-6 leading-tight">
-            Your next episode
-            <br />
-            deserves a{" "}
-            <span className="font-editorial-italic text-brand-red">
-              great edit.
-            </span>
-          </h2>
-
-          <p className="text-black/55 max-w-xl mx-auto mt-6 leading-relaxed">
-            Focus on the conversations that matter. Let K-Media take care of
-            turning your podcast recordings into polished, publish-ready
-            content.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 mt-9 bg-brand-red text-white px-9 py-4 rounded-full font-semibold text-sm hover:bg-brand-black transition-colors"
-          >
-            Tell Us About Your Podcast
-            <ArrowRight size={18} />
-          </Link>
-
-          <p className="text-xs text-black/40 mt-6">
-            Have questions? Email us at info@kodandamedia.com
-          </p>
-        </div>
-      </section>
+      <CTA
+        eyebrow="READY TO TAKE YOUR PODCAST FURTHER?"
+        title="Your next episode deserves a"
+        italicTitle="great edit."
+        description="Focus on the conversations that matter. Let K-Media take care of turning your podcast recordings into polished, publish-ready content."
+        primaryText="Tell Us About Your Podcast"
+      />
     </main>
   );
 }

@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
-  ArrowRight,
   Play,
   Check,
   Clapperboard,
@@ -11,6 +10,8 @@ import {
   Film,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import CTA from "../sections/CTA";
+import ServiceProcess from "../components/ServiceProcess";
 
 const portfolio = [
   {
@@ -194,7 +195,7 @@ export default function LongFormVideoEditing() {
                 </span>
               </div>
 
-              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[88px] leading-[0.98] tracking-tight text-brand-black">
+              <h1 className="font-editorial text-5xl sm:text-6xl md:text-7xl xl:text-[84px] leading-[1.06] tracking-tight text-brand-black">
                 Long-Form
                 <br />
                 Video{" "}
@@ -541,49 +542,13 @@ export default function LongFormVideoEditing() {
       </section>
 
       {/* PROCESS */}
-      <section className="px-6 md:px-12 py-20 md:py-28">
-        <div className="max-w-[1440px] mx-auto">
-          <div className="max-w-2xl mb-14">
-            <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-              HOW IT WORKS
-            </span>
-
-            <h2 className="font-editorial text-4xl md:text-6xl text-brand-black mt-5">
-              From raw footage
-              <br />
-              to{" "}
-              <span className="font-editorial-italic text-brand-red">
-                ready to post.
-              </span>
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {process.map((step, index) => (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="border-t-2 border-brand-red pt-7"
-              >
-                <span className="font-editorial text-5xl text-brand-red/50">
-                  {step.number}
-                </span>
-
-                <h3 className="font-bold text-xl text-brand-black mt-7">
-                  {step.title}
-                </h3>
-
-                <p className="text-sm leading-7 text-black/55 mt-4">
-                  {step.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ServiceProcess
+        eyebrow="HOW IT WORKS"
+        title="From raw footage to"
+        italicTitle="ready to post."
+        steps={process}
+        theme="light"
+      />
 
       {/* BENEFITS */}
       {/* <section className="max-w-7xl mx-auto px-5 py-16">
@@ -717,37 +682,13 @@ export default function LongFormVideoEditing() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-5 md:px-12 pb-20 md:pb-28">
-        <div className="max-w-[1440px] mx-auto bg-[#FFF0F0] rounded-[32px] md:rounded-[48px] border border-brand-red/10 px-7 py-14 md:px-16 md:py-20 text-center">
-          <span className="text-xs tracking-[0.25em] text-brand-red font-bold">
-            READY TO GET STARTED?
-          </span>
-
-          <h2 className="font-editorial text-4xl sm:text-5xl md:text-7xl text-brand-black mt-6 leading-tight">
-            Let's make your
-            <br />
-            next video{" "}
-            <span className="font-editorial-italic text-brand-red">count.</span>
-          </h2>
-
-          <p className="text-black/55 max-w-xl mx-auto mt-6 leading-relaxed">
-            Spend more time creating and less time editing. Let's build content
-            your audience wants to watch.
-          </p>
-
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 mt-9 bg-brand-red text-white px-9 py-4 rounded-full font-semibold text-sm hover:bg-brand-black transition-colors"
-          >
-            Tell Us About Your Project
-            <ArrowRight size={18} />
-          </Link>
-
-          <p className="text-xs text-black/40 mt-6">
-            Have questions? Email us at info@kodandamedia.com
-          </p>
-        </div>
-      </section>
+      <CTA
+        eyebrow="READY TO GET STARTED?"
+        title="Let's make your next video"
+        italicTitle="count."
+        description="Spend more time creating and less time editing. Let's build content your audience wants to watch."
+        primaryText="Tell Us About Your Project"
+      />
     </main>
   );
 }

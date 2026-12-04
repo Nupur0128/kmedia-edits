@@ -19,7 +19,7 @@ export default function Home() {
       <Clients />
       <Testimonials />
       <Process />
-      <CTA />
+      <CTA bgClassName="bg-[#F0EEE8]" />
     </>
   );
 }
