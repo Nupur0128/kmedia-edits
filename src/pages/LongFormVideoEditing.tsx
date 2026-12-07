@@ -12,6 +12,8 @@ import {
 import { motion } from "framer-motion";
 import CTA from "../sections/CTA";
 import ServiceProcess from "../components/ServiceProcess";
+import ServiceHeroVideo from "../components/ServiceHeroVideo";
+import { getRandomHeroVideo } from "../data/portfolio";
 
 const portfolio = [
   {
@@ -147,7 +149,7 @@ const faqs = [
 ];
 
 export default function LongFormVideoEditing() {
-  const [comparisonPosition, setComparisonPosition] = useState(50);
+  const [heroVideo] = useState(() => getRandomHeroVideo());
 
   return (
     <main className="bg-brand-white overflow-hidden">
@@ -162,11 +164,10 @@ export default function LongFormVideoEditing() {
                 key={service.path}
                 to={service.path}
                 aria-current={isActive ? "page" : undefined}
-                className={`rounded-full border px-4 py-2.5 text-xs md:text-sm font-semibold transition-all duration-300 ${
-                  isActive
+                className={`rounded-full border px-4 py-2.5 text-xs md:text-sm font-semibold transition-all duration-300 ${isActive
                     ? "bg-brand-red text-white border-brand-red"
                     : "bg-white text-brand-black border-black/15 hover:bg-brand-red hover:text-white hover:border-brand-red"
-                }`}
+                  }`}
               >
                 {service.name}
               </Link>
@@ -176,7 +177,7 @@ export default function LongFormVideoEditing() {
       </section>
 
       {/* HERO SECTION */}
-      <section className="relative px-5 md:px-10 lg:px-12 pt-16 md:pt-20 pb-16 md:pb-24">
+      <section className="relative px-5 md:px-10 lg:px-12 pt-16 md:pt-10 pb-16 md:pb-24">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
             {/* LEFT CONTENT */}
@@ -229,102 +230,13 @@ export default function LongFormVideoEditing() {
               </div>
             </motion.div>
 
-            {/* RIGHT SIDE - BEFORE / AFTER COMPARISON */}
-            <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-full"
-            >
-              <div className="relative w-full aspect-[4/3] md:aspect-[5/4] lg:aspect-[4/3] overflow-hidden bg-black shadow-2xl">
-                {/* FINAL EDIT IMAGE - BASE IMAGE */}
-                <img
-                  src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop"
-                  alt="Cinematic final video edit"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{
-                    filter:
-                      "saturate(1.45) contrast(1.2) brightness(0.95) sepia(0.15)",
-                  }}
-                />
-
-                {/* CINEMATIC COLOR OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-transparent to-cyan-900/25 pointer-events-none" />
-
-                {/* ORIGINAL IMAGE - CLIPPED BY SLIDER */}
-                <div
-                  className="absolute inset-0 z-10 overflow-hidden"
-                  style={{
-                    clipPath: `inset(0 ${100 - comparisonPosition}% 0 0)`,
-                  }}
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1600&auto=format&fit=crop"
-                    alt="Original ungraded video footage"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{
-                      filter:
-                        "grayscale(0.85) brightness(0.72) contrast(0.8) saturate(0.55)",
-                    }}
-                  />
-
-                  <div className="absolute inset-0 bg-white/10 pointer-events-none" />
-                </div>
-
-                {/* ORIGINAL LABEL */}
-                <span className="absolute top-4 left-4 z-20 bg-white text-brand-black px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  ORIGINAL
-                </span>
-
-                {/* FINAL EDIT LABEL */}
-                <span className="absolute top-4 right-4 z-20 bg-brand-red text-white px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  FINAL EDIT
-                </span>
-
-                {/* DIVIDER */}
-                <div
-                  className="absolute top-0 bottom-0 z-20 w-[2px] bg-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translateX(-50%)",
-                  }}
-                />
-
-                {/* SLIDER HANDLE */}
-                <div
-                  className="absolute z-20 top-1/2 w-11 h-11 bg-brand-red rounded-full border-2 border-white shadow-lg flex items-center justify-center text-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  <span className="text-lg leading-none">↔</span>
-                </div>
-
-                {/* INTERACTIVE RANGE INPUT */}
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={comparisonPosition}
-                  onChange={(e) =>
-                    setComparisonPosition(Number(e.target.value))
-                  }
-                  aria-label="Compare original footage with final video edit"
-                  className="absolute inset-0 z-30 w-full h-full opacity-0 cursor-ew-resize"
-                />
-              </div>
-
-              <div className="flex justify-between items-center mt-4">
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-black/45 font-semibold">
-                  RAW FOOTAGE
-                </span>
-
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-brand-red font-semibold">
-                  CINEMATIC FINISH
-                </span>
-              </div>
-            </motion.div>
+            {/* RIGHT SIDE - FEATURED VIDEO */}
+            {heroVideo && (
+              <ServiceHeroVideo
+                video={heroVideo}
+                rightLabel="CINEMATIC FINISH"
+              />
+            )}
           </div>
         </div>
       </section>

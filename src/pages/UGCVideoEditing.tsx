@@ -11,6 +11,8 @@ import {
 import { motion } from "framer-motion";
 import CTA from "../sections/CTA";
 import ServiceProcess from "../components/ServiceProcess";
+import ServiceHeroVideo from "../components/ServiceHeroVideo";
+import { getHeroVideoByCategory } from "../data/portfolio";
 
 const services = [
   {
@@ -177,8 +179,9 @@ const faqs = [
   },
 ];
 
+const heroVideo = getHeroVideoByCategory("UGC");
+
 export default function UGCVideoEditing() {
-  const [comparisonPosition, setComparisonPosition] = useState(50);
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
@@ -287,98 +290,13 @@ export default function UGCVideoEditing() {
               </div>
             </motion.div>
 
-            {/* RIGHT SIDE - BEFORE / AFTER COMPARISON */}
-            <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-full"
-            >
-              <div className="relative w-full aspect-[4/3] md:aspect-[5/4] lg:aspect-[4/3] overflow-hidden bg-black shadow-2xl">
-                {/* FINAL EDIT */}
-                <img
-                  src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1600&auto=format&fit=crop"
-                  alt="Professionally edited UGC brand video"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{
-                    filter: "saturate(1.4) contrast(1.12) brightness(1.02)",
-                  }}
-                />
-
-                <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-transparent to-cyan-900/20 pointer-events-none" />
-
-                {/* ORIGINAL FOOTAGE */}
-                <div
-                  className="absolute inset-0 z-10 overflow-hidden"
-                  style={{
-                    clipPath: `inset(0 ${100 - comparisonPosition}% 0 0)`,
-                  }}
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1600&auto=format&fit=crop"
-                    alt="Original UGC video footage"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{
-                      filter:
-                        "grayscale(0.85) brightness(0.72) contrast(0.85) saturate(0.5)",
-                    }}
-                  />
-
-                  <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-                </div>
-
-                {/* LABELS */}
-                <span className="absolute top-4 left-4 z-20 bg-white text-brand-black px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  ORIGINAL
-                </span>
-
-                <span className="absolute top-4 right-4 z-20 bg-brand-red text-white px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  FINAL EDIT
-                </span>
-
-                {/* DIVIDER */}
-                <div
-                  className="absolute top-0 bottom-0 z-20 w-[2px] bg-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translateX(-50%)",
-                  }}
-                />
-
-                {/* SLIDER HANDLE */}
-                <div
-                  className="absolute z-20 top-1/2 w-11 h-11 bg-brand-red rounded-full border-2 border-white shadow-lg flex items-center justify-center text-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  <span className="text-lg leading-none">↔</span>
-                </div>
-
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={comparisonPosition}
-                  onChange={(e) =>
-                    setComparisonPosition(Number(e.target.value))
-                  }
-                  aria-label="Compare original footage with final UGC video edit"
-                  className="absolute inset-0 z-30 w-full h-full opacity-0 cursor-ew-resize"
-                />
-              </div>
-
-              <div className="flex justify-between items-center mt-4">
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-black/45 font-semibold">
-                  RAW FOOTAGE
-                </span>
-
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-brand-red font-semibold">
-                  CREATIVE UGC EDIT
-                </span>
-              </div>
-            </motion.div>
+            {/* RIGHT SIDE - FEATURED UGC VIDEO */}
+            {heroVideo && (
+              <ServiceHeroVideo
+                video={heroVideo}
+                rightLabel="CREATIVE UGC EDIT"
+              />
+            )}
           </div>
         </div>
       </section>

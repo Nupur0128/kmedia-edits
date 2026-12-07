@@ -11,6 +11,8 @@ import {
 import { motion } from "framer-motion";
 import CTA from "../sections/CTA";
 import ServiceProcess from "../components/ServiceProcess";
+import ServiceHeroVideo from "../components/ServiceHeroVideo";
+import { getRandomHeroVideo } from "../data/portfolio";
 
 const services = [
   { name: "Long-Form Video Editing", path: "/long-form-video-editing" },
@@ -143,7 +145,7 @@ const faqs = [
 ];
 
 export default function ThumbnailDesigning() {
-  const [comparisonPosition, setComparisonPosition] = useState(50);
+  const [heroVideo] = useState(() => getRandomHeroVideo());
 
   return (
     <main className="bg-brand-white text-brand-black overflow-hidden">
@@ -225,114 +227,13 @@ export default function ThumbnailDesigning() {
               </div>
             </motion.div>
 
-            {/* RIGHT SIDE - INTERACTIVE BEFORE / AFTER */}
-            <motion.div
-              initial={{ opacity: 0, x: 35 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="w-full"
-            >
-              <div className="relative w-full aspect-[4/3] md:aspect-[5/4] lg:aspect-[4/3] overflow-hidden bg-black shadow-2xl">
-                {/* FINAL DESIGN - BASE IMAGE */}
-                <img
-                  src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1600&auto=format&fit=crop"
-                  alt="Enhanced creative visual used for thumbnail design"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{
-                    filter:
-                      "saturate(1.35) contrast(1.15) brightness(1.05)",
-                  }}
-                />
-
-                {/* FINAL DESIGN OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-br from-brand-red/20 via-transparent to-black/70 pointer-events-none" />
-
-                <div className="absolute bottom-7 left-6 right-6 z-[5] pointer-events-none">
-                  <span className="inline-block bg-brand-red text-white px-3 py-1.5 text-[9px] md:text-[10px] font-black tracking-widest mb-3">
-                    CREATOR EDITION
-                  </span>
-
-                  <h3 className="text-white font-black text-2xl sm:text-3xl md:text-4xl leading-[0.95] uppercase drop-shadow-lg">
-                    MAKE YOUR
-                    <br />
-                    CONTENT
-                    <span className="text-brand-red"> STAND OUT.</span>
-                  </h3>
-                </div>
-
-                {/* ORIGINAL IMAGE - CLIPPED BY SLIDER */}
-                <div
-                  className="absolute inset-0 z-10 overflow-hidden"
-                  style={{
-                    clipPath: `inset(0 ${100 - comparisonPosition}% 0 0)`,
-                  }}
-                >
-                  <img
-                    src="https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1600&auto=format&fit=crop"
-                    alt="Original image before thumbnail design"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    style={{
-                      filter:
-                        "grayscale(0.9) brightness(0.72) contrast(0.85) saturate(0.5)",
-                    }}
-                  />
-
-                  <div className="absolute inset-0 bg-black/10 pointer-events-none" />
-                </div>
-
-                {/* LABELS */}
-                <span className="absolute top-4 left-4 z-20 bg-white text-brand-black px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  ORIGINAL
-                </span>
-
-                <span className="absolute top-4 right-4 z-20 bg-brand-red text-white px-3 py-1.5 text-[10px] font-bold tracking-wide">
-                  FINAL DESIGN
-                </span>
-
-                {/* DIVIDER */}
-                <div
-                  className="absolute top-0 bottom-0 z-20 w-[2px] bg-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translateX(-50%)",
-                  }}
-                />
-
-                {/* SLIDER HANDLE */}
-                <div
-                  className="absolute z-20 top-1/2 w-11 h-11 bg-brand-red rounded-full border-2 border-white shadow-lg flex items-center justify-center text-white pointer-events-none"
-                  style={{
-                    left: `${comparisonPosition}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                >
-                  <span className="text-lg leading-none">↔</span>
-                </div>
-
-                {/* INTERACTIVE RANGE INPUT */}
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={comparisonPosition}
-                  onChange={(e) =>
-                    setComparisonPosition(Number(e.target.value))
-                  }
-                  aria-label="Compare original image with final thumbnail design"
-                  className="absolute inset-0 z-30 w-full h-full opacity-0 cursor-ew-resize"
-                />
-              </div>
-
-              <div className="flex justify-between items-center mt-4">
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-black/45 font-semibold">
-                  ORIGINAL VISUAL
-                </span>
-
-                <span className="text-[10px] md:text-xs tracking-[0.2em] text-brand-red font-semibold">
-                  CREATIVE THUMBNAIL
-                </span>
-              </div>
-            </motion.div>
+            {/* RIGHT SIDE - FEATURED VIDEO */}
+            {heroVideo && (
+              <ServiceHeroVideo
+                video={heroVideo}
+                rightLabel="CREATIVE THUMBNAIL"
+              />
+            )}
           </div>
         </div>
       </section>

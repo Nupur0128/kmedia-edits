@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -10,10 +11,8 @@ import {
 import { motion } from "framer-motion";
 import CTA from "../sections/CTA";
 import ServiceProcess from "../components/ServiceProcess";
-
-// Replace this URL whenever you want to update the hero image.
-const heroImage =
-  "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&auto=format&fit=crop";
+import ServiceHeroVideo from "../components/ServiceHeroVideo";
+import { getRandomHeroVideo } from "../data/portfolio";
 
 // These are illustrative visuals for the service areas,
 // not representations of completed K-Media client projects.
@@ -170,6 +169,8 @@ const advantages = [
 ];
 
 export default function YouTubeChannelManagement() {
+  const [heroVideo] = useState(() => getRandomHeroVideo());
+
   return (
     <main className="bg-brand-white text-brand-black overflow-hidden">
       {/* 01 — SERVICE NAVIGATION */}
@@ -250,43 +251,13 @@ export default function YouTubeChannelManagement() {
             </Link>
           </motion.div>
 
-          {/* HERO IMAGE */}
-          <motion.div
-            initial={{ opacity: 0, x: 25 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.15 }}
-            className="w-full"
-          >
-            <div className="relative aspect-[1.12/1] overflow-hidden rounded-[24px] md:rounded-[32px] bg-black shadow-2xl">
-              <img
-                src={heroImage}
-                alt="Team planning and managing YouTube content"
-                className="w-full h-full object-cover"
-                loading="eager"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" />
-
-              <span className="absolute top-5 left-5 bg-brand-red text-white px-4 py-2 text-[10px] font-bold tracking-widest">
-                K-MEDIA / YOUTUBE
-              </span>
-
-              <div className="absolute bottom-7 left-6 md:bottom-10 md:left-9 right-6">
-                <span className="text-white/70 text-[10px] tracking-[0.25em] font-semibold">
-                  PLAN. PUBLISH. OPTIMIZE.
-                </span>
-
-                <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mt-3 max-w-lg">
-                  Your channel deserves a better system.
-                </h2>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap justify-between items-center gap-3 mt-4 text-[10px] tracking-[0.15em] md:tracking-[0.2em] text-black/45 font-semibold">
-              <span>CONTENT MANAGEMENT</span>
-              <span>YOUTUBE OPTIMIZATION</span>
-            </div>
-          </motion.div>
+          {/* HERO VIDEO */}
+          {heroVideo && (
+            <ServiceHeroVideo
+              video={heroVideo}
+              rightLabel="YOUTUBE OPTIMIZATION"
+            />
+          )}
         </div>
       </section>
 
